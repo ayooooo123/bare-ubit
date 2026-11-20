@@ -45,6 +45,7 @@ To stop a run that will not finish, run the CLI as a child process and end it: c
 - No ffmpeg, so re-encoding (`--to mp3/opus/wav/flac` from another codec) fails; MP4, M4A, WebM and MKV stream-copy mux natively (`EBMLMuxer` streams frames without loading whole WebM/MKV tracks into linear memory), and raw MP3/Opus/Ogg/FLAC/WAV/AAC audio passes straight through.
 - No proxy; a configured proxy makes requests fail rather than bypass it.
 - MP4/M4A track parsing reads the track into linear memory, so an MP4 track over the memory cap fails.
+- Needs WebAssembly with JSPI (`WebAssembly.promising` and `Suspending`), which V8 has. Where the engine has no WebAssembly (QuickJS, or V8 without a JIT on iOS), `run()` throws an error with the code `WEBASSEMBLY_UNAVAILABLE` (from `bare-wasm`).
 
 ## Build
 
